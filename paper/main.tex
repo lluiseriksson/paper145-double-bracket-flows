@@ -114,7 +114,7 @@ the reference state satisfies $A_1=1/2>0$, $A_2=1>0$, and full target-subspace r
 \label{eq:witness_floor}
 \Delta E(\rho) \ge \gamma_{1,2} = \gamma_{\min} = \frac{1}{3} > 0 \qquad \text{for all } t \ge 0 \text{ (or } k \ge 0\text{)}.
 \end{equation}
-\item \textbf{Complete hyperbolic Morse-index classification and multi-level excess bound.} Every fixed point $\rho_\sigma = \sum_{a=1}^d q_a \ketbra{\lambda_a}{\lambda_a}$ ($q_a := p_{\sigma(a)}$) on the flag manifold $\mathcal{O}_p = \{U\rho_{\mathrm{ref}}U^\dagger : U\in U(d)\}$ of real dimension $r(2d-r-1)$ is \emph{hyperbolic} under~\eqref{eq:cont_dbf}: its Jacobian on $T_{\rho_\sigma}\mathcal{O}_p$ diagonalizes in the off-diagonal coordinates $\{\delta\rho_{ab}: 1\le a<b\le d,\; q_a\neq q_b\}$ with exact real eigenvalues (each of real multiplicity~$2$)
+\item \textbf{Complete hyperbolic Morse-index classification and multi-level excess bound.} Adapting the classical Hermitian isospectral Morse theory of Brockett~\cite{brockett1991} and Helmke--Moore~\cite{helmke1994} to the rank-$r$ excited-state flag manifold $\mathcal{O}_p = \{U\rho_{\mathrm{ref}}U^\dagger : U\in U(d)\}$ of real dimension $r(2d-r-1)$, every fixed point $\rho_\sigma = \sum_{a=1}^d q_a \ketbra{\lambda_a}{\lambda_a}$ ($q_a := p_{\sigma(a)}$) is \emph{hyperbolic} under~\eqref{eq:cont_dbf}: its Jacobian on $T_{\rho_\sigma}\mathcal{O}_p$ diagonalizes in the off-diagonal coordinates $\{\delta\rho_{ab}: 1\le a<b\le d,\; q_a\neq q_b\}$ with exact real eigenvalues (each of real multiplicity~$2$)
 \begin{equation}
 \label{eq:morse_eig}
 \mu_{ab}(\sigma) = -(q_a - q_b)(\lambda_b - \lambda_a) \neq 0.
@@ -197,7 +197,7 @@ Consequently, $\|[\rho,H]\|_{\HS}^2>0$ is certified throughout the region $\Delt
 \[
 \ket{\phi_{j^*}(\vartheta)}=\cos\frac{\vartheta}{2}\ket{\lambda_{j^*}}+\sin\frac{\vartheta}{2}\ket{\lambda_{j^*+1}},
 \]
-with $\ket{\phi_{j^*+1}(\vartheta)}=-\sin\frac{\vartheta}{2}\ket{\lambda_{j^*}}+\cos\frac{\vartheta}{2}\ket{\lambda_{j^*+1}}$ when $j^*<r$ and $\ket{\phi_i}=\ket{\lambda_i}$ otherwise. Along $\rho(\vartheta)$, Lemma~1, Lemma~G.2, and the continuous-time bound of Theorem~G.1(1) in~\cite{aghaeisaem2026dbf} all hold with \emph{exact global equality}:
+with $\ket{\phi_{j^*+1}(\vartheta)}=-\sin\frac{\vartheta}{2}\ket{\lambda_{j^*}}+\cos\frac{\vartheta}{2}\ket{\lambda_{j^*+1}}$ when $j^*<r$ and $\ket{\phi_i}=\ket{\lambda_i}$ otherwise. Writing $f_i(\ket{\phi_i}) := |\braket{\lambda_i}{\phi_i}|^2$ for the $i$-th eigenstate fidelity ($F_i(k) := |\braket{\lambda_i}{\phi_i(k)}|^2$ at discrete step $k$), along $\rho(\vartheta)$ Lemma~1, Lemma~G.2, and the continuous-time bound of Theorem~G.1(1) in~\cite{aghaeisaem2026dbf} all hold with \emph{exact global equality}:
 \begin{align}
 1 - f_{j^*}(\ket{\phi_{j^*}(\vartheta)}) &= \frac{\Delta E(\rho(\vartheta))}{\gamma_{\min}}, \qquad
 \|[\rho(\vartheta),H]\|_{\HS}^2 = 2\Delta E(\rho(\vartheta))\bigl(\gamma_{\min}-\Delta E(\rho(\vartheta))\bigr), \nonumber \\
@@ -213,13 +213,13 @@ y_{k+1} \le y_k \left(1 - \frac{2b_k\gamma_{\min}}{1 + 2b_k x_0}\right) < \frac{
 \label{eq:logistic_gap}
 \frac{1}{1+2b_k\gamma_{\min}} - \left(1 - \frac{2b_k\gamma_{\min}}{1+2b_k x_0}\right) = \frac{4 b_k^2 \gamma_{\min}(\gamma_{\min}-x_0)}{(1+2b_k\gamma_{\min})(1+2b_k x_0)} > 0.
 \end{equation}
-At constant step $s=\bar{s}/2$, achieving $1-F_i(t)\le\varepsilon$ requires at most
-\begin{equation}
+At constant step $s=\bar{s}/2$, achieving $1-F_i(K)\le\varepsilon$ for all $i\in\{1,\dots,r\}$ requires at most $\lceil K_{\mathrm{disc}}\rceil$ (respectively $\lceil K_{\PF}\rceil$) iterations, where the continuous iteration thresholds satisfy
+\begin{align}
 \label{eq:step_counts}
-K_{\mathrm{disc}} = \left(\kappa + \frac{x_0}{\gamma_{\min}}\right)\ln\frac{c_0}{\varepsilon} < (1+\kappa)\ln\frac{c_0}{\varepsilon}, \qquad
-K_{\PF} = \left(\frac{7\kappa}{6} + \frac{x_0}{\gamma_{\min}}\right)\ln\frac{c_0}{\varepsilon} < \left(1+\frac{7\kappa}{6}\right)\ln\frac{c_0}{\varepsilon}
-\end{equation}
-iterations, improving Eqs.~(G49)--(G50) of~\cite{aghaeisaem2026dbf} uniformly for every $x_0\in(0,\gamma_{\min})$.
+K_{\mathrm{disc}} &= \left(\kappa + \frac{x_0}{\gamma_{\min}}\right)\ln\frac{c_0}{\varepsilon} < (1+\kappa)\ln\frac{c_0}{\varepsilon}, \nonumber\\
+K_{\PF} &= \left(\frac{7\kappa}{6} + \frac{x_0}{\gamma_{\min}}\right)\ln\frac{c_0}{\varepsilon} < \left(1+\frac{7\kappa}{6}\right)\ln\frac{c_0}{\varepsilon},
+\end{align}
+strictly improving the continuous prefactors of Eqs.~(G49)--(G50) in~\cite{aghaeisaem2026dbf} uniformly for every $x_0\in(0,\gamma_{\min})$.
 \end{enumerate}
 \end{theorem}
 
@@ -293,22 +293,22 @@ whose fourth-order expansion at $\vartheta\to 0^+$ is $-s\|W_0\|_{\HS}^2(1 - \fr
 \label{eq:pf_thresh}
 s_{\crit}^{\PF} = \frac{\pi^2}{4\gamma_{\max}} > \frac{2}{\gamma_{\max}} > \frac{12}{7\gamma_{\max}}.
 \end{equation}
-\item \textbf{Unbalanced-mode Chebyshev instability dichotomy.} Under an $m$-periodic Chebyshev schedule $s_k^{-1} = \frac{\gamma_{\max}+\gamma_{\min}}{2} + \frac{\gamma_{\max}-\gamma_{\min}}{2}\cos\frac{(2k-1)\pi}{2m}$ ($k=1,\dots,m$) with $\theta_k/\tau_k=\Omega/p_1$, any unbalanced mode $(a,b)$ with small weight gap $\epsilon := p_a-p_b \to 0^+$ and large energy gap $\lambda_b-\lambda_a$ has per-cycle squared amplification
+\item \textbf{Unbalanced-mode Chebyshev instability dichotomy.} Under an $m$-periodic Chebyshev schedule $s_k^{-1} = \frac{\gamma_{\max}+\gamma_{\min}}{2} + \frac{\gamma_{\max}-\gamma_{\min}}{2}\cos\frac{(2k-1)\pi}{2m}$ ($k=1,\dots,m$) with $\theta_k/\tau_k=\Omega/p_1$, any unbalanced mode $(a,b)$ with relative energy gap $\eta := (\lambda_b-\lambda_a)/\Omega \in (0,1]$ and vanishing weight gap $\epsilon := p_a-p_b \to 0^+$ (e.g., $a\ge 2, b=d$ with $p_a \ll p_1$ and $\lambda_a-\lambda_1 \ll \Omega$, so $(a,b)\neq(1,d)$ and $u_\rho=\epsilon\theta_k\to 0^+$) has per-cycle squared amplification
 \begin{equation}
 \label{eq:cheb_unbal}
-\prod_{k=1}^m |\mu_{ab}^{\PF}(\tau_k,\theta_k)|^2 = 1 - 2\epsilon \sum_{k=1}^m \theta_k \sin\bigl(\tau_k(\lambda_b-\lambda_a)\bigr) + O(\epsilon^2).
+\prod_{k=1}^m |\mu_{ab}^{\PF}(\tau_k,\theta_k)|^2 = 1 - \frac{2\epsilon}{p_1} S_m(\kappa;\eta) + O(\epsilon^2), \qquad S_m(\kappa;\eta) := \sum_{k=1}^m u_k \sin(\eta u_k),
 \end{equation}
-For $\lambda_b-\lambda_a=\Omega$, writing $u_k := \tau_k\Omega = \sqrt{s_k\gamma_{\max}}$ reduces the stability indicator to $S_m(\kappa):=\sum_{k=1}^m u_k\sin u_k$:
+where $u_k := \tau_k\Omega = \sqrt{s_k\gamma_{\max}}$ and $S_m(\kappa) := S_m(\kappa;1)$ is the near-maximal-gap limit $\eta\to 1^-$:
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item For $m=2$, $0<u_1<u_2<\sqrt{4+2\sqrt{2}}<3<\pi$ for \emph{all} $\kappa\ge 1$, so $S_2(\kappa)>0$ unconditionally.
-\item For $m=4$, $u_4\to 1/\sin(\pi/16)\approx 5.126\in(\pi,2\pi)$ as $\kappa\to\infty$, destabilizing unbalanced modes for large $\kappa$; in particular, at $\kappa=100$, exact rational Taylor brackets certify $S_4(100) < -1/2 < 0$.
+\item For $m=2$, $0<u_1<u_2<\sqrt{4+2\sqrt{2}}<3<\pi$ for \emph{all} $\kappa\ge 1$, so $S_2(\kappa;\eta)>0$ unconditionally for every $\eta\in(0,1]$ and every $\kappa\ge 1$.
+\item For $m=4$, $u_4\to 1/\sin(\pi/16)\approx 5.126\in(\pi,2\pi)$ as $\kappa\to\infty$, destabilizing near-maximal-gap unbalanced modes for large $\kappa$; in particular, at $\kappa=100$, exact rational Taylor brackets certify $S_4(100) < -1/2 < 0$, and Lipschitz continuity $|S_4(100;\eta)-S_4(100)|\le (1-\eta)\sum_{k=1}^4 u_k^2 < 27(1-\eta)$ guarantees $S_4(100;\eta) < 0$ (hence per-cycle amplification $>1$ for all sufficiently small $\epsilon>0$) for every unbalanced mode with $\eta\in[\frac{53}{54},1)$.
 \end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \textbf{(i)} In the $\{a,b\}$ block with $H = \frac{\lambda_a+\lambda_b}{2}I - \frac{\lambda_b-\lambda_a}{2}\sigma_z$, direct Pauli algebra yields $W=[\rho(\vartheta),H] = \frac{i\gamma\sin\vartheta}{2}\sigma_y$, so $V_k = e^{s_k W} = e^{i\frac{u_k\sin\vartheta}{2}\sigma_y}$ rotates the Bloch vector $(\sin\vartheta,0,\cos\vartheta)$ in the $(x,z)$-plane by $-u_k\sin\vartheta$, giving~\eqref{eq:disc_2level} exactly.
-At $u=2$, for $0<\vartheta\le 1$, the alternating Taylor bracket $\vartheta-\vartheta^3/6 \le \sin\vartheta \le \vartheta-\vartheta^3/6+\vartheta^5/120$ gives $\vartheta-\vartheta^3/3 \le -F_2(\vartheta) \le \vartheta-\vartheta^3/3+\vartheta^5/60 < \vartheta$ (Lean~\texttt{thm11}, Cert.~\texttt{C09}). Hence $|\vartheta_k|\downarrow 0$ monotonically and $\vartheta_{k+1}^{-2}-\vartheta_k^{-2} = \frac{2}{3} + O(\vartheta_k^2)$; Ces\`aro averaging yields $\vartheta_k^2\sim\frac{3}{2k}$ and $\Delta E(\rho_k)=\gamma\sin^2(\vartheta_k/2)\sim \frac{\gamma}{4}\vartheta_k^2 \sim \frac{3\gamma}{8k}$.
+At $u=2$, for every $\vartheta\in(0,\pi)$ we have $0<\sin\vartheta<\vartheta$, hence $-\vartheta < \vartheta - 2\sin\vartheta < \vartheta$ and therefore $|F_2(\vartheta)| < |\vartheta|$ with no nonzero fixed point of $|F_2|$ on $(0,\pi)$; by odd symmetry every trajectory initialized in $(-\pi,\pi)\setminus\{0\}$ has strictly decreasing $|\vartheta_k|\downarrow 0$ and enters $[-1,1]\setminus\{0\}$ in finitely many steps. Once $0<|\vartheta_k|\le 1$, the alternating Taylor bracket $\vartheta-\vartheta^3/6 \le \sin\vartheta \le \vartheta-\vartheta^3/6+\vartheta^5/120$ gives $\vartheta-\vartheta^3/3 \le -F_2(\vartheta) \le \vartheta-\vartheta^3/3+\vartheta^5/60 < \vartheta$ (Lean~\texttt{thm11}, Cert.~\texttt{C09}). Hence $|\vartheta_k|\downarrow 0$ monotonically and $\vartheta_{k+1}^{-2}-\vartheta_k^{-2} = \frac{2}{3} + O(\vartheta_k^2)$; Ces\`aro averaging yields $\vartheta_k^2\sim\frac{3}{2k}$ and $\Delta E(\rho_k)=\gamma\sin^2(\vartheta_k/2)\sim \frac{\gamma}{4}\vartheta_k^2 \sim \frac{3\gamma}{8k}$.
 
 For $u>2$, a symmetric period-$2$ orbit satisfies $F_u(\vartheta^*)=-\vartheta^* \iff \sin\vartheta^*/\vartheta^*=2/u$. Since $g(\vartheta)=\sin\vartheta/\vartheta$ is continuous and strictly decreasing on $(0,\pi)$ with $g(0^+)=1$ and $g(\pi^-)=0$, a unique root $\vartheta^*(u)\in(0,\pi)$ exists for every $u>2$, with $\vartheta^*(u)\in(0,\pi/2)\iff 2/u > g(\pi/2)=2/\pi \iff u\in(2,\pi)$. By odd symmetry $F_u(-\vartheta)=-F_u(\vartheta)$, $(F_u\circ F_u)'(\vartheta^*) = (F_u'(\vartheta^*))^2 = (1-u\cos\vartheta^*)^2 = (1-2\vartheta^*\cot\vartheta^*)^2$. For all $\vartheta^*\in(0,\pi/2)$, $0<\vartheta^*<\tan\vartheta^*$ implies $0<\vartheta^*\cot\vartheta^*<1$, hence $-1 < 1-2\vartheta^*\cot\vartheta^* < 1$ and $(F_u\circ F_u)'(\vartheta^*)\in[0,1)$ (Lean~\texttt{thm12}, Cert.~\texttt{C10}), with superstable vanishing at the unique root $\tan\vartheta_0^*=2\vartheta_0^*$ in $(0,\pi/2)$. For $u>\pi$, $\vartheta^*\in(\pi/2,\pi)$ gives $\cos\vartheta^*<0$ so $1-u\cos\vartheta^*>1$ (unstable). Finally, $\Delta E(\rho(-\vartheta^*))=\gamma\sin^2(-\vartheta^*/2)=\Delta E(\rho(\vartheta^*))>0$.
 
@@ -323,15 +323,15 @@ Taking the squared modulus and applying the identity $\cos((u_\rho-u_H)/2)-2\sin
 Computing $\hat{n}_A\cdot\hat{z}_B$ and using $\|W_0\|_{\HS}^2=\frac{1}{2}\gamma^2\sin^2\vartheta$ gives~\eqref{eq:pf_2level}, whose Taylor expansion at $\cos\vartheta=1$ matches $(1/6,1/6,1/4)$ identically (Lean~\texttt{thm14}, Cert.~\texttt{C11}).
 For stability $|\mu_{ab}^{\PF}|^2<1$ on the primary lobe $u_H,u_\rho>0$, we require $u_H+u_\rho<\pi$. On the maximal mode $(1,d)$ where $u_H u_\rho=s\gamma_{\max}$, AM--GM yields $u_H+u_\rho \ge 2\sqrt{s\gamma_{\max}}$ with equality iff $\theta/\tau=\Omega/p_1$, giving $2\sqrt{s\gamma_{\max}}<\pi \iff s<\pi^2/(4\gamma_{\max})$. At this ratio, every other mode obeys $u_H(a,b)\le u_H(1,d)<\pi/2$ and $u_\rho(a,b)\le u_\rho(1,d)<\pi/2$, so $u_H(a,b)+u_\rho(a,b)<\pi$ simultaneously; above $\pi^2/(4\gamma_{\max})$, $\cos((u_H+u_\rho)/2)<0$ makes $|\mu_{1,d}^{\PF}|^2>1$.
 
-\textbf{(iii)} Substituting $u_\rho=\epsilon\theta_k$ into~\eqref{eq:pf_mult} as $\epsilon\to 0^+$ yields
+\textbf{(iii)} Substituting $u_\rho=\epsilon\theta_k$ and $u_H=\tau_k(\lambda_b-\lambda_a)=\eta u_k$ into~\eqref{eq:pf_mult} as $\epsilon\to 0^+$ (with $\theta_k=u_k/p_1$ under $\theta_k/\tau_k=\Omega/p_1$) yields
 \[
-|\mu_{ab}^{\PF}(\tau_k,\theta_k)|^2 = 1 - 4\epsilon\theta_k\sin\frac{u_H}{2}\cos\frac{u_H}{2} + O(\epsilon^2) = 1 - 2\epsilon\theta_k\sin\bigl(\tau_k(\lambda_b-\lambda_a)\bigr) + O(\epsilon^2);
+|\mu_{ab}^{\PF}(\tau_k,\theta_k)|^2 = 1 - 4\epsilon\theta_k\sin\frac{\eta u_k}{2}\cos\frac{\eta u_k}{2} + O(\epsilon^2) = 1 - \frac{2\epsilon}{p_1}u_k\sin(\eta u_k) + O(\epsilon^2);
 \]
-multiplying over $k=1,\dots,m$ yields~\eqref{eq:cheb_unbal}. For $\lambda_b-\lambda_a=\Omega$ and $\theta_k/\tau_k=\Omega/p_1$, we have $\theta_k=u_k/p_1$. When $m=2$, $\cos(\pi/4)=\sqrt{2}/2$, so for all $\kappa\ge 1$, $u_2^{-2}=\frac{1+\kappa^{-1}}{2}-\frac{1-\kappa^{-1}}{2}\frac{\sqrt{2}}{2} > \frac{2-\sqrt{2}}{4} > \frac{1}{8} > \frac{1}{9} > \frac{1}{\pi^2}$, forcing $0<u_1<u_2<3<\pi$ and $S_2(\kappa)>0$. When $m=4$ at $\kappa=100$, the roots $c_1=\cos(\pi/8)$ and $c_2=\cos(3\pi/8)$ of $8c^4-8c^2+1=0$ are bracketed by $c_1\in(\frac{9238}{10000},\frac{9239}{10000})$ and $c_2\in(\frac{3826}{10000},\frac{3827}{10000})$, giving $u_1\le 1.02$, $u_2\le 1.21$, $u_3\le 1.79$, and $4.57\le u_4\le 4.59$. Applying $\sin x\le x-x^3/6+x^5/120$ to $u_1,u_2$, $\sin u_3\le 1$, and $-\sin u_4=\sin(u_4-\pi)\ge w-w^3/6$ at $w=1.42 \le u_4-\pi$ yields the exact rational bound
+multiplying over $k=1,\dots,m$ yields~\eqref{eq:cheb_unbal}. When $m=2$, $\cos(\pi/4)=\sqrt{2}/2$, so for all $\kappa\ge 1$, $u_2^{-2}=\frac{1+\kappa^{-1}}{2}-\frac{1-\kappa^{-1}}{2}\frac{\sqrt{2}}{2} > \frac{2-\sqrt{2}}{4} > \frac{1}{8} > \frac{1}{9} > \frac{1}{\pi^2}$, forcing $0<\eta u_1<\eta u_2<3<\pi$ and $S_2(\kappa;\eta)>0$ for every $\eta\in(0,1]$. When $m=4$ at $\kappa=100$, the roots $c_1=\cos(\pi/8)$ and $c_2=\cos(3\pi/8)$ of $8c^4-8c^2+1=0$ are bracketed by $c_1\in(\frac{9238}{10000},\frac{9239}{10000})$ and $c_2\in(\frac{3826}{10000},\frac{3827}{10000})$, giving $u_1\le 1.02$, $u_2\le 1.21$, $u_3\le 1.79$, and $4.57\le u_4\le 4.59$. Applying $\sin x\le x-x^3/6+x^5/120$ to $u_1,u_2$, $\sin u_3\le 1$, and $-\sin u_4=\sin(u_4-\pi)\ge w-w^3/6$ at $w=1.42 \le u_4-\pi$ yields the exact rational bound
 \[
 S_4(100) \le -\frac{61939305404015}{120000000000000} \approx -0.5162 < -\frac{1}{2} < 0
 \]
-(Lean~\texttt{thm15}, Cert.~\texttt{C12}; Figure~\ref{fig:fig2}(b)).
+(Lean~\texttt{thm15}, Cert.~\texttt{C12}; Figure~\ref{fig:fig2}(b)). Moreover, since $|\sin(\eta u_k)-\sin u_k|\le (1-\eta)u_k$ and $\sum_{k=1}^4 u_k^2 \le 1.02^2+1.21^2+1.79^2+4.59^2 = 26.7767 < 27$, every near-maximal-gap unbalanced mode with $\eta\in[\frac{53}{54},1)$ obeys $S_4(100;\eta) < -\frac{1}{2} + 27(1-\eta) \le 0$ (strictly negative because $S_4(100) < -\frac{1}{2}$ and $\sum u_k^2 < 27$), proving per-cycle amplification for all sufficiently small $\epsilon>0$. Note that the maximal mode $(1,d)$ itself has $\epsilon=p_1$ (not small) and is not governed by~\eqref{eq:cheb_unbal}; the instability specifically targets unbalanced near-maximal-gap modes such as $(2,d)$ with $p_2\ll p_1$ and $\lambda_2-\lambda_1 \le \frac{1}{54}\Omega$.
 \end{proof}
 
 \begin{figure}[t]
@@ -356,7 +356,7 @@ Crucially, because terms with $\delta p_j=0$ drop out of $\Delta E(\rho)=\sum_{j
 \label{thm:weights}
 Let $T\subseteq\{1,\dots,r\}$ be non-empty with minimal boundary set $J(T)$, and let $H$ satisfy $\delta\lambda_{j+1}>0$ for all $j\in J(T)$ (permitting $\delta\lambda_{j+1}=0$ for $j\notin J(T)$).
 \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=3pt]
-\item \textbf{Subset-optimal weight duality.} For every valid weight vector $p_1\ge\dots\ge p_r>0$ ($\sum_{i=1}^r p_i=1$) with $\delta p_j>0$ for all $j\in J(T)$,
+\item \textbf{Subset-optimal weight duality.} For every valid weight vector $p_1\ge\dots\ge p_r>0$ ($\sum_{i=1}^r p_i=1$) with $\delta p_j>0$ for all $j\in J(T)$ and $\delta p_j=0$ whenever $\delta\lambda_{j+1}=0$ (equivalently $\gamma_{\min}(p)>0$; by convention $\kappa(p):=+\infty$ if $\gamma_{\min}(p)=0$),
 \begin{equation}
 \label{eq:subset_duality}
 \gamma_{\min}(p) \le \gamma_{\min}^\star(T) := \left(\sum_{j\in J(T)} \frac{j}{\delta\lambda_{j+1}}\right)^{-1}, \qquad
